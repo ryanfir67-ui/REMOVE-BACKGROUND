@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FotoKilat - Ubah Background & Ukuran Pas Foto</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="badge">Pas foto online</p>
+        <h1>Ubah background foto & ukuran 2x3, 3x4, 4x6, 6x8</h1>
+        <p class="subtitle">Upload foto, pilih warna background, pilih ukuran, lalu download dalam format PNG berkualitas tinggi.</p>
+      </div>
+      <div class="hero-card">
+        <span>Gratis</span>
+        <strong>Tanpa server</strong>
+        <small>Bisa dipublish di Netlify, Vercel, atau GitHub Pages.</small>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel controls">
+        <h2>Pengaturan</h2>
+
+        <label class="upload-box" for="upload">
+          <input id="upload" type="file" accept="image/*" />
+          <span class="upload-icon">📷</span>
+          <strong>Pilih foto</strong>
+          <small>JPG, PNG, WEBP</small>
+        </label>
+
+        <div class="field">
+          <label>Ukuran foto</label>
+          <div class="size-grid" id="sizeGrid">
+            <button class="active" data-size="2x3">2x3</button>
+            <button data-size="3x4">3x4</button>
+            <button data-size="4x6">4x6</button>
+            <button data-size="6x8">6x8</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Warna background</label>
+          <div class="color-row">
+            <button class="color active" data-color="#d71920" style="--c:#d71920" title="Merah"></button>
+            <button class="color" data-color="#1e5bff" style="--c:#1e5bff" title="Biru"></button>
+            <button class="color" data-color="#ffffff" style="--c:#ffffff" title="Putih"></button>
+            <button class="color" data-color="#f4f4f4" style="--c:#f4f4f4" title="Abu"></button>
+            <input id="customColor" type="color" value="#d71920" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="zoom">Zoom foto</label>
+          <input id="zoom" type="range" min="0.7" max="2.4" value="1" step="0.01" />
+        </div>
+
+        <div class="field">
+          <label for="quality">Kualitas</label>
+          <select id="quality">
+            <option value="300">300 DPI - cetak tajam</option>
+            <option value="200">200 DPI - ringan</option>
+            <option value="100">100 DPI - cepat</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button id="downloadBtn" class="primary" disabled>Download PNG</button>
+          <button id="resetBtn" class="ghost">Reset</button>
+        </div>
+
+        <p class="note">Catatan: background diganti otomatis dengan teknologi browser. Untuk hasil terbaik gunakan foto wajah dengan background polos.</p>
+      </div>
+
+      <div class="panel preview-panel">
+        <div class="preview-head">
+          <h2>Preview</h2>
+          <span id="infoText">Belum ada foto</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvas"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/dist/browser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
